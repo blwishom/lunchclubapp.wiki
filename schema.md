@@ -13,8 +13,8 @@
 
 ## indexes
 * index on __name__
-* index on __email__, unique: true__
-* index on __email__, unique: true__
+* index on __username__, unique: __true__
+* index on __email__, unique: __true__
 
 ## has many:
 * votes

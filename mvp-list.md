@@ -15,15 +15,23 @@ The following will be our MVPs
 
 ## 3. Restaurants
 * Create / edit restaurant profile
-* Create / edit deals
 * Confirm orders
 
 ## 4. Deals
+* Restaurants can create / edit / delete deals
 
 ## 5. Lunch Polls
+* Clubs can create / edit / delete lunch polls
+* Clubs can add / delete deals on lunch poll
+* Upon closing date, lunch poll becomes a "lunch"
 
 ## 6. Lunches
+* Users of club can join / leave lunch
+* Club can create (bypassing lunch poll) / edit / delete lunch
 
 ## 7. Votes
+* Users can create / edit / delete their vote on a deal on lunch poll
 
 ## 8. Orders
+* Clubs create orders from lunches
+* Restaurant confirms order

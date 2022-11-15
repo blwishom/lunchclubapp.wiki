@@ -11,13 +11,14 @@
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
 
-## belongs to:
-* club (__club_id__)
-
 ## indexes
 * index on __name__
 * index on __username__, unique: __true__
 * index on __email__, unique: __true__
+
+## belongs to:
+* club (__club_id__)
+
 
 ## has many:
 * votes

@@ -12,7 +12,7 @@
 | updated_at      | datetime  | not null         |
 
 ## belongs to:
-# club (__club_id__)
+* club (__club_id__)
 
 ## indexes
 * index on __name__

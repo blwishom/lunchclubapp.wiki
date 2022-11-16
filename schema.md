@@ -40,3 +40,16 @@
 | password_digest | string    | not null         |
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
+
+
+# Lunch
+
+| Column Name     | Data Type | Details          |
+|-----------------|-----------|------------------|
+| id              | bigint    | primary key      |
+| club_id         | bigint    | foreign key      |
+| user_id         | bigint    | foreign key      |
+| poll_id         | bigint    | foreign key      |
+| deal_id         | bigint    | foreign key      |
+| name            | string    | not null, index  | ?????
+| date            | datetime  | not null         |

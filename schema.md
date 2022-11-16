@@ -1,4 +1,17 @@
-# users
+Database Models note: A __user__ superclass can be created with the following:
+| Column Name     | Data Type | Details          |
+|-----------------|-----------|------------------|
+| id              | bigint    | primary key      |
+| name            | string    | not null, index  |
+| username        | string    | not null, unique |
+| email           | string    | not null, unique |
+| password_digest | string    | not null         |
+| created_at      | datetime  | not null         |
+| updated_at      | datetime  | not null         |
+
+From which __member__, __restaurant, and __club__ inherit
+
+# Members table
 
 | Column Name     | Data Type | Details          |
 |-----------------|-----------|------------------|
@@ -32,7 +45,6 @@
 | Column Name     | Data Type | Details          |
 |-----------------|-----------|------------------|
 | id              | bigint    | primary key      |
-| admin_id        | bigint    | foreign key      |
 | name            | string    | not null, index  |
 | address         | string    | not null, unique |
 | email           | string    | not null, unique |
@@ -45,26 +57,35 @@
 * deals
 * lunches
 
-
 # Lunch
 
-| Column Name     | Data Type | Details          |
-|-----------------|-----------|------------------|
-| id              | bigint    | primary key      |
-| club_id         | bigint    | foreign key      |
-| user_id         | bigint    | foreign key      |
-| poll_id         | bigint    | foreign key      |
-| deal_id         | bigint    | foreign key      |
-| name?????       | string    | not null, index  |
-| date            | datetime  | not null         |
+| Column Name     | Data Type | Details           |
+|-----------------|-----------|-------------------|
+| id              | bigint    | primary key       |
+| club_id         | bigint    | foreign key       |
+| deal_id         | bigint    | foreign key, null |
+| name            | string    | not null, index   |
+| lunch_date      | datetime  | not null          |
+| poll_open_date  | datetime  | not null          |
+| poll_close_date | datetime  | not null          |
 
 ## belongs to:
 * club
-* lunch poll
+* deal (this can be optional, until poll closes)
 
 ## has many:
-* votes
-* users
+* poll options
+* members
+
+## has many through:
+* deal choices (__deals__ through __poll_options__)
+* votes (__votes__ through __poll_options__)
+* voters (__members__ through __votes__ through __poll_options__)
+
+Notes: Open date can default to time poll was created.
+Poll close date can default to 24 hours before lunch date.
+Both of these can be set on the frontend
+deal_id can be optional, until poll closes
 
 # Deal
 
@@ -82,24 +103,20 @@
 ## has many:
 * lunches (restaurant cares how popular a deal is, and their capacity to make lunches)
 
-# Lunch Poll
+# Poll Options Table
 
 | Column Name     | Data Type | Details          |
 |-----------------|-----------|------------------|
 | id              | bigint    | primary key      |
-| deal_options    | string    | not null, unique |
-| club_id         | bigint    | foreign key      |
-| opening_date    | datetime  | not null         |
-| closing_date    | datetime  | not null         |
-| created_at      | datetime  | not null         |
-| updated_at      | datetime  | not null         |
+| lunch_id        | bigint    | foreign key      |
+| deal_id         | bigint    | foreign key      |
 
 ## belongs to:
-* club
+* lunch
+* deal
 
 ## has many:
 * votes
-* lunches (
 
 # Club
 | Column Name     | Data Type | Details          |
@@ -107,17 +124,21 @@
 | id              | bigint    | primary key      |
 | name            | string    | not null, unique |
 | location        | string    | not null         |
-| admin_id        | bigint    | foreign key      |
+| username        | string    | not null, unique |
+| email           | string    | not null, unique |
+| password_digest | string    | not null         |
+| created_at      | datetime  | not null         |
+| updated_at      | datetime  | not null         |
 
 ## indexes:
-* admin_id (__users__)
 * name
+* username
+* email
 
 ## belongs to:
-* admin_id (__users__)
 
 ## has many:
-* users
+* members
 * lunches
 * orders
 
@@ -126,21 +147,18 @@
 | Column Name     | Data Type | Details          |
 |-----------------|-----------|------------------|
 | id              | bigint    | primary key      |
-| user_id         | bigint    | foreign key      |
-| lunch_poll_id   | bigint    | foreign key      |
-| deal_id         | bigint    | foreign key      |
+| member_id       | bigint    | foreign key      |
+| poll_option_id  | bigint    | foreign key      |
 
 # indexes:
-* user_id
-* lunch_poll_id
-* deal_id
+* member_id
+* poll_option_id
 
-Three-way uniqueness constraint on (user_id, lunch_poll_id, deal_id)
+Uniqueness constraint on (member_id, poll_option_id)
 
 # belongs to:
-* user
-* lunch poll
-* deal
+* member
+* poll option
 
 # Order
 

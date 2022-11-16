@@ -98,3 +98,47 @@
 * votes
 * lunches
 
+# Club
+| Column Name     | Data Type | Details          |
+|-----------------|-----------|------------------|
+| id              | bigint    | primary key      |
+| name            | string    | not null, unique |
+| location        | string    | not null         |
+| admin_id        | bigint    | foreign key      |
+
+## indexes:
+* admin_id (__users__)
+* name
+
+## belongs to:
+* admin_id (__users__)
+
+## has many:
+* users
+* lunches
+* orders
+
+# Votes
+
+| Column Name     | Data Type | Details          |
+|-----------------|-----------|------------------|
+| id              | bigint    | primary key      |
+| user_id         | bigint    | foreign key      |
+| lunch_poll_id   | bigint    | foreign key      |
+| deal_id         | bigint    | foreign key      |
+
+# indexes:
+* user_id
+* lunch_poll_id
+* deal_id
+
+Three-way uniqueness constraint on (user_id, lunch_poll_id, deal_id)
+
+# belongs to:
+* user
+* lunch poll
+* deal
+
+# Order
+
+

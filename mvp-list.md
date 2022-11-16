@@ -9,6 +9,7 @@ The following will be our MVPs
 
 ## 2. Restaurants
 * Create / edit and delete restaurant profile
+* Future Feature: Allow restaurants to add picture
 
 ## 3. Members
 * Members should be able to create their user profile

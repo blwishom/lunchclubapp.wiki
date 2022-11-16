@@ -26,3 +26,17 @@
 ## has many through:
 * lunch polls through __votes__
 * orders through __lunches__
+
+# Restaurant
+
+| Column Name     | Data Type | Details          |
+|-----------------|-----------|------------------|
+| id              | bigint    | primary key      |
+| admin_id        | bigint    | foreign key      |
+| name            | string    | not null, index  |
+| address         | string    | not null, unique |
+| email           | string    | not null, unique |
+| phone           | bigint    | foreign key      |
+| password_digest | string    | not null         |
+| created_at      | datetime  | not null         |
+| updated_at      | datetime  | not null         |

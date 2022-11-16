@@ -7,15 +7,15 @@ The following will be our MVPs
 * Future Feature: Favorites table, for favorite deals
 * Future Feature: Allow clubs to add picture
 
-## 2. Restaurants
-* Create / edit and delete restaurant profile
-* Future Feature: Allow restaurants to add picture
-
-## 3. Members
+## 2. Members
 * Members should be able to create their user profile
 * They must join an existing lunch club
 * They can update and delete their profile
 * Future Feature: Allow members to add picture
+
+## 3. Restaurants
+* Create / edit and delete restaurant profile
+* Future Feature: Allow restaurants to add picture
 
 ## 4. Deals
 * Restaurants can create / edit / delete deals

@@ -51,5 +51,5 @@
 | user_id         | bigint    | foreign key      |
 | poll_id         | bigint    | foreign key      |
 | deal_id         | bigint    | foreign key      |
-| name            | string    | not null, index  | ?????
+| name?????       | string    | not null, index  |
 | date            | datetime  | not null         |

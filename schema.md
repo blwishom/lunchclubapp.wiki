@@ -41,6 +41,10 @@
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
 
+## has many:
+* deals
+* lunches
+
 
 # Lunch
 
@@ -54,6 +58,10 @@
 | name?????       | string    | not null, index  |
 | date            | datetime  | not null         |
 
+## has many:
+* votes
+* users
+
 # Deal
 
 | Column Name     | Data Type | Details          |
@@ -63,6 +71,9 @@
 | restaurant_id   | bigint    | foreign key      |
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
+
+## has many:
+* votes
 
 # Lunch Poll
 
@@ -75,4 +86,8 @@
 | closing_date    | datetime  | not null         |
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
+
+## has many:
+* votes
+* lunches
 

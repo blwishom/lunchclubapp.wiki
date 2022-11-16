@@ -58,6 +58,10 @@
 | name?????       | string    | not null, index  |
 | date            | datetime  | not null         |
 
+## belongs to:
+* club
+* lunch poll
+
 ## has many:
 * votes
 * users
@@ -72,7 +76,7 @@
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
 
-## belongs:
+## belongs to:
 * restaurant
 
 # Lunch Poll
@@ -86,6 +90,9 @@
 | closing_date    | datetime  | not null         |
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
+
+## belongs to:
+* club
 
 ## has many:
 * votes

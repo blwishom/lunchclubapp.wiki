@@ -53,3 +53,26 @@
 | deal_id         | bigint    | foreign key      |
 | name?????       | string    | not null, index  |
 | date            | datetime  | not null         |
+
+# Deal
+
+| Column Name     | Data Type | Details          |
+|-----------------|-----------|------------------|
+| id              | bigint    | primary key      |
+| items           | string    | not null, unique |
+| restaurant_id   | bigint    | foreign key      |
+| created_at      | datetime  | not null         |
+| updated_at      | datetime  | not null         |
+
+# Lunch Poll
+
+| Column Name     | Data Type | Details          |
+|-----------------|-----------|------------------|
+| id              | bigint    | primary key      |
+| deal_options    | string    | not null, unique |
+| club_id         | bigint    | foreign key      |
+| opening_date    | datetime  | not null         |
+| closing_date    | datetime  | not null         |
+| created_at      | datetime  | not null         |
+| updated_at      | datetime  | not null         |
+

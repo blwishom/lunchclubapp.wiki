@@ -79,6 +79,9 @@
 ## belongs to:
 * restaurant
 
+## has many:
+* lunches (restaurant cares how popular a deal is, and their capacity to make lunches)
+
 # Lunch Poll
 
 | Column Name     | Data Type | Details          |
@@ -96,7 +99,7 @@
 
 ## has many:
 * votes
-* lunches
+* lunches (
 
 # Club
 | Column Name     | Data Type | Details          |

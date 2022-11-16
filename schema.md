@@ -141,4 +141,17 @@ Three-way uniqueness constraint on (user_id, lunch_poll_id, deal_id)
 
 # Order
 
+| Column Name     | Data Type | Details          |
+|-----------------|-----------|------------------|
+| id              | bigint    | primary key      |
+| lunch_id        | bigint    | foreign key      |
+| confirmed       | boolean   | not null         |
+| notes           | string    |                  |
 
+# indexes
+* lunch_id
+
+# belongs_to:
+* lunch
+
+# has many

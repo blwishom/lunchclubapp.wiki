@@ -18,7 +18,7 @@
 * `PATCH /api/restaurants/<int: restaurant_id>` - update restaurant's information
 * `GET /api/restaurants/search` - query for specific restaurants
 
-## `clubs
+## `clubs`
 * `POST /api/clubs/` - create club
 * `GET /api/clubs/<int: club_id>` - get club's information
 * `PATCH /api/clubs/<int: club_id>` - update club's information
@@ -28,9 +28,15 @@
 * `POST /api/lunches/` - create lunch
 * `GET /api/lunches/<int: lunch_id>` - get specific lunch information
 * `PATCH /api/lunches/<int: lunch_id>` - update specific lunch
+* `DELETE /api/lunches/<int: lunch_id>` - delete specific lunch
 * `GET /api/lunches/clubs/<int: club_id>` - get lunches for specific club
 
 ## `deals`
+* `POST /api/deals/` - create deal
+* `GET /api/deals/<int: deal_id>` - get specific deal info
+* `PATCH /api/deals/<int: deal_id>` - update deal info
+* `DELETE /api/deals/<int: deal_id>` - delete a deal ???what to do with a deal that is deleted though how does it affect lunch ???
+
 
 Frontend:
 lunchclub.com/login

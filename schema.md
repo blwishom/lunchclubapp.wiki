@@ -172,6 +172,8 @@ Uniqueness constraint on (member_id, poll_option_id)
 # indexes
 * lunch_id
 
+Can have lunch_id be unique to prevent app from sending duplicate orders due to server errors or on restaurant side
+
 # belongs_to:
 * lunch
 

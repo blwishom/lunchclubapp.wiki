@@ -2,32 +2,32 @@
 
 The following will be our MVPs
 ## 1. Clubs
-* Can create clubs and edit and delete their profiles
+* Organizer (member) can edit and delete club profiles
 * Future Feature: Can add or delete members, send invites
 * Future Feature: Favorites table, for favorite deals
 * Future Feature: Allow clubs to add picture
 
 ## 2. Members
 * Members should be able to create their user profile
-* They must join an existing lunch club
+* Can join a club, create a restaurant (in the future, there would be checks to verify the restaurant), or create a club
 * They can update and delete their profile
 * Future Feature: Allow members to add picture
 
 ## 3. Restaurants
-* Create / edit and delete restaurant profile
+* Organizer (member) can create / edit and delete restaurant profile
 * Future Feature: Allow restaurants to add picture
 
 ## 4. Deals
-* Restaurants can create / edit / delete deals
+* Restaurant owner can create / edit / delete deals
 * Future Feature: Allow restaurants to add picture
 
 ## 5. Poll Options
-* Clubs can create / edit / delete poll options for a lunch
+* Club organizer can create / edit / delete poll options for a lunch
 * Future Feature: Upon a week after closing date, poll options can be deleted
 
 ## 6. Lunches
 * Users of club can join / leave lunch
-* Clubs place orders from lunches
+* Club organizer can place orders from lunches
 * Club can create (bypassing poll options) / edit / delete lunch
 
 ## 7. Votes

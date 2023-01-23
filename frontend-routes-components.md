@@ -10,19 +10,15 @@ This route checks for a session token and if found will redirect to /members, /r
 * /signup
 
 * /members
-    * /
-    * /members/login
-    * /members/logout
+    * / (index of the member)
+    * /<member_id>
 
 * /restaurants
     * /
-    * /restaurants/login
-    * /restaurants/logout
+    * /deals/
+    * /deals/<num>
 
 * /clubs
     * /
-    * /clubs/login
-    * /clubs/logout
-    * 
-
-* /
+    * /clubs/
+    * /clubs/

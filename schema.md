@@ -1,16 +1,3 @@
-Database Models note: A __user__ superclass can be created with the following:
-| Column Name     | Data Type | Details          |
-|-----------------|-----------|------------------|
-| id              | bigint    | primary key      |
-| name            | string    | not null, index  |
-| username        | string    | not null, unique |
-| email           | string    | not null, unique |
-| password_digest | string    | not null         |
-| created_at      | datetime  | not null         |
-| updated_at      | datetime  | not null         |
-
-From which __member__, __restaurant, and __club__ inherit
-
 # Members table
 
 | Column Name     | Data Type | Details          |
@@ -18,27 +5,29 @@ From which __member__, __restaurant, and __club__ inherit
 | id              | bigint    | primary key      |
 | name            | string    | not null, index  |
 | username        | string    | not null, unique |
-| email           | string    | not null, unique |
+| email           | string    | not null         |
 | club_id         | bigint    | foreign key      |
 | password_digest | string    | not null         |
+| membertype      | enum      | not null         |
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
+
+`membertype` enum can be "regular", "admin", "banned", or "restaurant"
 
 ## indexes
 * index on __name__
 * index on __username__, unique: __true__
-* index on __email__, unique: __true__
+
+Email need not be unique so that user can create another account to join another club.
 
 ## belongs to:
 * club (__club_id__)
-
 
 ## has many:
 * votes
 * lunches
 ## has many through:
-* lunch polls through __votes__
-* orders through __lunches__
+* poll_options through __votes__
 
 # Restaurant
 
@@ -47,9 +36,8 @@ From which __member__, __restaurant, and __club__ inherit
 | id              | bigint    | primary key      |
 | name            | string    | not null, index  |
 | address         | string    | not null, unique |
-| email           | string    | not null, unique |
-| phone           | bigint    | foreign key      |
-| password_digest | string    | not null         |
+| owner_id        | bigint    | foreign key      |
+| phone           | bigint    | not null         |
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
 
@@ -63,22 +51,23 @@ From which __member__, __restaurant, and __club__ inherit
 |-----------------|-----------|-------------------|
 | id              | bigint    | primary key       |
 | club_id         | bigint    | foreign key       |
-| deal_id         | bigint    | foreign key, null |
+| deal_id         | bigint    | foreign key       |
 | name            | string    | not null, index   |
 | lunch_date      | datetime  | not null          |
 | poll_open_date  | datetime  | not null          |
 | poll_close_date | datetime  | not null          |
+| confirmed       | boolean   | default: false    |
+| notes           | string    | default: ""       | 
 
 ## belongs to:
 * club
 * deal (this can be optional, until poll closes)
 
 ## has many:
-* poll options
-* members
+* poll_options
 
 ## has many through:
-* deal choices (__deals__ through __poll_options__)
+* deal_choices (__deals__ through __poll_options__)
 * votes (__votes__ through __poll_options__)
 * voters (__members__ through __votes__ through __poll_options__)
 
@@ -93,6 +82,7 @@ deal_id can be optional, until poll closes
 |-----------------|-----------|------------------|
 | id              | bigint    | primary key      |
 | items           | string    | not null, unique |
+| price           | float     | not null         |
 | restaurant_id   | bigint    | foreign key      |
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
@@ -124,23 +114,22 @@ deal_id can be optional, until poll closes
 | id              | bigint    | primary key      |
 | name            | string    | not null, unique |
 | location        | string    | not null         |
-| username        | string    | not null, unique |
-| email           | string    | not null, unique |
-| password_digest | string    | not null         |
+| owner_id        | bigint    | foreign key      |
+| join_code       | varchar(6)| not null         |
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
 
+To create a member and join a club, you must enter the current join code, which owner can periodically change for security reasons.
+
 ## indexes:
 * name
-* username
-* email
+
 
 ## belongs to:
 
 ## has many:
 * members
 * lunches
-* orders
 
 # Votes
 
@@ -159,22 +148,3 @@ Uniqueness constraint on (member_id, poll_option_id)
 # belongs to:
 * member
 * poll option
-
-# Order
-
-| Column Name     | Data Type | Details          |
-|-----------------|-----------|------------------|
-| id              | bigint    | primary key      |
-| lunch_id        | bigint    | foreign key      |
-| confirmed       | boolean   | not null         |
-| notes           | string    |                  |
-
-# indexes
-* lunch_id
-
-Can have lunch_id be unique to prevent app from sending duplicate orders due to server errors or on restaurant side
-
-# belongs_to:
-* lunch
-
-# has many

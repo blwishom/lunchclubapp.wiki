@@ -117,14 +117,14 @@ To create a member and join a club, you must enter the current join code, which 
 | lunch_id        | bigint    | foreign key      |
 | poll_option_id  | bigint    | foreign key      |
 
-# indexes:
+## indexes:
 * member_id
 * lunch_id
 * poll_option_id
 
 Uniqueness constraint on (member_id, lunch_id) to prevent member from voting in the same lunch twice
 
-# belongs to:
+## belongs to:
 * member
 * lunch
 * poll_option

@@ -13,7 +13,7 @@
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
 
-`member_type` enum can be "regular", "admin", "banned", or "restaurant"
+`member_type` enum can be "regular", "admin", "banned"
 
 ## indexes
 * index on __name__
@@ -27,6 +27,7 @@ Email need not be unique so that user can create another account to join another
 ## has many:
 * votes
 * lunches
+
 ## has many through:
 * poll_options through __votes__
 
@@ -37,13 +38,10 @@ Email need not be unique so that user can create another account to join another
 | id              | bigint    | primary key      |
 | name            | string    | not null, index  |
 | address         | string    | not null, unique |
-| owner_id        | bigint    | foreign key      |
-| phone           | bigint    | not null         |
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
 
 ## has many:
-* deals
 * lunches
 
 # Lunch
@@ -52,7 +50,7 @@ Email need not be unique so that user can create another account to join another
 |-----------------|-----------|-------------------|
 | id              | bigint    | primary key       |
 | club_id         | bigint    | foreign key       |
-| deal_id         | bigint    | foreign key       |
+| restaurant_id   | bigint    | foreign key       |
 | name            | string    | not null, index   |
 | lunch_date      | datetime  | not null          |
 | poll_open_date  | datetime  | not null          |
@@ -62,37 +60,19 @@ Email need not be unique so that user can create another account to join another
 
 ## belongs to:
 * club
-* deal (this can be optional, until poll closes)
+* restaurant (this can be optional, until poll closes)
 
 ## has many:
 * poll_options
 
 ## has many through:
-* deal_choices (__deals__ through __poll_options__)
 * votes (__votes__ through __poll_options__)
 * voters (__members__ through __votes__ through __poll_options__)
 
 Notes: Open date can default to time poll was created.
 Poll close date can default to 24 hours before lunch date.
 Both of these can be set on the frontend
-deal_id can be optional, until poll closes
-
-# Deal
-
-| Column Name     | Data Type | Details          |
-|-----------------|-----------|------------------|
-| id              | bigint    | primary key      |
-| items           | string    | not null, unique |
-| price           | float     | not null         |
-| restaurant_id   | bigint    | foreign key      |
-| created_at      | datetime  | not null         |
-| updated_at      | datetime  | not null         |
-
-## belongs to:
-* restaurant
-
-## has many:
-* lunches (restaurant cares how popular a deal is, and their capacity to make lunches)
+restaurant_id can be optional, until poll closes
 
 # Poll Options Table
 
@@ -100,11 +80,11 @@ deal_id can be optional, until poll closes
 |-----------------|-----------|------------------|
 | id              | bigint    | primary key      |
 | lunch_id        | bigint    | foreign key      |
-| deal_id         | bigint    | foreign key      |
+| restaurant_id   | bigint    | foreign key      |
 
 ## belongs to:
 * lunch
-* deal
+* restaurant
 
 ## has many:
 * votes
@@ -127,6 +107,7 @@ To create a member and join a club, you must enter the current join code, which 
 
 
 ## belongs to:
+* member (__owner_id__)
 
 ## has many:
 * members
@@ -138,14 +119,17 @@ To create a member and join a club, you must enter the current join code, which 
 |-----------------|-----------|------------------|
 | id              | bigint    | primary key      |
 | member_id       | bigint    | foreign key      |
+| lunch_id        | bigint    | foreign key      |
 | poll_option_id  | bigint    | foreign key      |
 
 # indexes:
 * member_id
+* lunch_id
 * poll_option_id
 
-Uniqueness constraint on (member_id, poll_option_id)
+Uniqueness constraint on (member_id, lunch_id) to prevent member from voting in the same lunch twice
 
 # belongs to:
 * member
-* poll option
+* lunch
+* poll_option

@@ -8,11 +8,12 @@
 | email           | string    | not null         |
 | club_id         | bigint    | foreign key      |
 | password_digest | string    | not null         |
-| membertype      | enum      | not null         |
+| member_type     | enum      | not null         |
+| last_login      | datetime  | not null         |
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
 
-`membertype` enum can be "regular", "admin", "banned", or "restaurant"
+`member_type` enum can be "regular", "admin", "banned", or "restaurant"
 
 ## indexes
 * index on __name__

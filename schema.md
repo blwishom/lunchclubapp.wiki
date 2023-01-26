@@ -8,12 +8,9 @@
 | email           | string    | not null         |
 | club_id         | bigint    | foreign key      |
 | password_digest | string    | not null         |
-| member_type     | enum      | not null         |
 | last_login      | datetime  | not null         |
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
-
-`member_type` enum can be "regular", "admin", "banned"
 
 ## indexes
 * index on __name__
@@ -55,8 +52,6 @@ Email need not be unique so that user can create another account to join another
 | lunch_date      | datetime  | not null          |
 | poll_open_date  | datetime  | not null          |
 | poll_close_date | datetime  | not null          |
-| confirmed       | boolean   | default: false    |
-| notes           | string    | default: ""       | 
 
 ## belongs to:
 * club

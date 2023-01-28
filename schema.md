@@ -1,3 +1,21 @@
+# Club
+| Column Name     | Data Type | Details          |
+|-----------------|-----------|------------------|
+| id              | bigint    | primary key      |
+| name            | string    | not null, unique |
+| location        | string    | not null         |
+| join_code       | varchar(6)| not null         |
+| created_at      | datetime  | not null         |
+| updated_at      | datetime  | not null         |
+
+To create a member and join a club, you must enter the current join code, which owner can periodically change for security reasons.
+
+## indexes:
+* name
+
+## has many:
+* members
+* lunches
 # Members table
 
 | Column Name     | Data Type   | Details          |
@@ -86,25 +104,6 @@ restaurant_id can be optional, until poll closes
 
 ## has many:
 * votes
-
-# Club
-| Column Name     | Data Type | Details          |
-|-----------------|-----------|------------------|
-| id              | bigint    | primary key      |
-| name            | string    | not null, unique |
-| location        | string    | not null         |
-| join_code       | varchar(6)| not null         |
-| created_at      | datetime  | not null         |
-| updated_at      | datetime  | not null         |
-
-To create a member and join a club, you must enter the current join code, which owner can periodically change for security reasons.
-
-## indexes:
-* name
-
-## has many:
-* members
-* lunches
 
 # Votes
 

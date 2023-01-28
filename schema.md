@@ -93,7 +93,6 @@ restaurant_id can be optional, until poll closes
 | id              | bigint    | primary key      |
 | name            | string    | not null, unique |
 | location        | string    | not null         |
-| owner_id        | bigint    | foreign key      |
 | join_code       | varchar(6)| not null         |
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
@@ -102,10 +101,6 @@ To create a member and join a club, you must enter the current join code, which 
 
 ## indexes:
 * name
-
-
-## belongs to:
-* member (__owner_id__)
 
 ## has many:
 * members

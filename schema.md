@@ -1,16 +1,19 @@
 # Members table
 
-| Column Name     | Data Type | Details          |
-|-----------------|-----------|------------------|
-| id              | bigint    | primary key      |
-| name            | string    | not null, index  |
-| username        | string    | not null, unique |
-| email           | string    | not null         |
-| club_id         | bigint    | foreign key      |
-| password_digest | string    | not null         |
-| last_login      | datetime  | not null         |
-| created_at      | datetime  | not null         |
-| updated_at      | datetime  | not null         |
+| Column Name     | Data Type   | Details          |
+|-----------------|-------------|------------------|
+| id              | bigint      | primary key      |
+| name            | string      | not null, index  |
+| username        | string      | not null, unique |
+| email           | string      | not null         |
+| club_id         | bigint      | foreign key      |
+| member_info     | member_type | not null.        |
+| password_digest | string      | not null         |
+| last_login      | datetime    | not null         |
+| created_at      | datetime    | not null         |
+| updated_at      | datetime    | not null         |
+
+`member_type` is an ENUM that can be either 'banned', 'regular', or 'admin'.
 
 ## indexes
 * index on __name__

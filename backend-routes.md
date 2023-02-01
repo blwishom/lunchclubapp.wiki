@@ -10,7 +10,6 @@
 * `POST /api/member/` - sign up
 * `GET /api/member/<int: member_id>` - get user's information
 * `PATCH /api/member/<int: member_id>` - update user's information
-* `GET /api/member/club/<int: club_id>` - get members of specific club
 
 ## `restaurant`
 * `POST /api/restaurants/` - create restaurant
@@ -19,18 +18,18 @@
 * `GET /api/restaurants/` - list all restaurants (deprecate once too many restaurants are around)
 * `GET /api/restaurants/search` - query for specific restaurants
 
-## `clubs`
-* `POST /api/clubs/` - create club
-* `GET /api/clubs/<int: club_id>` - get club's information
-* `PATCH /api/clubs/<int: club_id>` - update club's information
-* `GET /api/clubs/search` - query for specific clubs
+## `club`
+* `POST /api/club/` - create club
+* `GET /api/club/<int: club_id>` - get club's information (including members) (careful about N+1 query)
+* `PATCH /api/club/<int: club_id>` - update club's information
+* `GET /api/club/search` - query for specific clubs
 
-## `lunches`
-* `POST /api/lunches/` - create lunch
-* `GET /api/lunches/<int: lunch_id>` - get specific lunch information
-* `PATCH /api/lunches/<int: lunch_id>` - update specific lunch
-* `DELETE /api/lunches/<int: lunch_id>` - delete specific lunch
-* `GET /api/lunches/clubs/<int: club_id>` - get lunches for specific club
+## `lunch`
+* `POST /api/lunch/` - create lunch
+* `GET /api/lunch/<int: lunch_id>` - get specific lunch information
+* `PATCH /api/lunch/<int: lunch_id>` - update specific lunch
+* `DELETE /api/lunch/<int: lunch_id>` - delete specific lunch
+* `GET /api/lunch/club/<int: club_id>` - get lunches for specific club
 
 ## `poll_options`
 * `POST /api/poll_options/` - create poll option
@@ -44,4 +43,4 @@
 * `PATCH /api/votes/<int: vote_id>` - edit vote
 * `DELETE /api/votes/<int: vote_id>` - delete vote, say user wants to retract vote
 * `GET /api/votes/poll_option/<int: poll_option_id>` - view votes for specific poll option
-* `GET /api/votes/lunch/<int: lunch_id>` - view votes for a specific lunch grouped by poll option.
+* `GET /api/votes/lunch/<int: lunch_id>` - view votes for a specific lunch grouped by poll option. (could also have get votes per member)

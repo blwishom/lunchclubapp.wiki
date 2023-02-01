@@ -6,13 +6,13 @@
 * `GET /api/session` - Get current user if someone is logged in
 * `DELETE /api/session` - logout
 
-## `members`
-* `POST /api/members/` - sign up
-* `GET /api/members/<int: member_id>` - get user's information
-* `PATCH /api/members/<int: member_id>` - update user's information
-* `GET /api/members/club/<int: club_id>` - get members of specific club
+## `member`
+* `POST /api/member/` - sign up
+* `GET /api/member/<int: member_id>` - get user's information
+* `PATCH /api/member/<int: member_id>` - update user's information
+* `GET /api/member/club/<int: club_id>` - get members of specific club
 
-## `restaurants`
+## `restaurant`
 * `POST /api/restaurants/` - create restaurant
 * `GET /api/restaurants/<int: restaurant_id>` - get restaurant's information
 * `PATCH /api/restaurants/<int: restaurant_id>` - update restaurant's information

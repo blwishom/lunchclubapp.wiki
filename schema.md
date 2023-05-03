@@ -1,3 +1,17 @@
+# User
+| Column Name     | Data Type   | Details          |
+|-----------------|-------------|------------------|
+| id              | bigint      | primary key      |
+| username        | string      | not null, unique |
+| password_digest | varchar(255)| not null         |
+| last_login      | datetime    | not null         |
+| created_at      | datetime    | not null         |
+| updated_at      | datetime    | not null         |
+
+# has many:
+* members  (a user may become more than one member to be in more than one club)
+
+
 # Club
 | Column Name     | Data Type | Details          |
 |-----------------|-----------|------------------|
@@ -16,18 +30,17 @@ To create a member and join a club, you must enter the current join code, which 
 ## has many:
 * members
 * lunches
+
 # Members table
 
 | Column Name     | Data Type   | Details          |
 |-----------------|-------------|------------------|
 | id              | bigint      | primary key      |
 | name            | string      | not null, index  |
-| username        | string      | not null, unique |
+| member_info     | member_type | not null.        |
 | email           | string      | not null         |
 | club_id         | bigint      | foreign key      |
-| member_info     | member_type | not null.        |
-| password_digest | string      | not null         |
-| last_login      | datetime    | not null         |
+| user_id         | bigint      | foreign key      |
 | created_at      | datetime    | not null         |
 | updated_at      | datetime    | not null         |
 
@@ -35,12 +48,11 @@ To create a member and join a club, you must enter the current join code, which 
 
 ## indexes
 * index on __name__
-* index on __username__, unique: __true__
-
-Email need not be unique so that user can create another account to join another club.
+* index on __user_id__, unique: __true__
 
 ## belongs to:
 * club (__club_id__)
+* user (__user_id__)
 
 ## has many:
 * votes

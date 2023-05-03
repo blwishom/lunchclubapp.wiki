@@ -33,16 +33,16 @@ To create a member and join a club, you must enter the current join code, which 
 
 # Members table
 
-| Column Name     | Data Type   | Details          |
-|-----------------|-------------|------------------|
-| id              | bigint      | primary key      |
-| name            | string      | not null, index  |
-| member_info     | member_type | not null.        |
-| email           | string      | not null, unique |
-| club_id         | bigint      | foreign key      |
-| user_id         | bigint      | foreign key      |
-| created_at      | datetime    | not null         |
-| updated_at      | datetime    | not null         |
+| Column Name     | Data Type   | Details            |
+|-----------------|-------------|--------------------|
+| id              | bigint      | primary key        |
+| name            | string      | not null, index    |
+| member_info     | member_type | not null           |
+| email           | string      | not null, unique   |
+| club_id         | bigint      | foreign key        |
+| user_id         | bigint      | foreign key, unique|
+| created_at      | datetime    | not null           |
+| updated_at      | datetime    | not null           |
 
 `member_type` is an ENUM that can be either 'banned', 'regular', or 'admin'.
 
@@ -73,6 +73,8 @@ To create a member and join a club, you must enter the current join code, which 
 
 ## has many:
 * lunches
+
+If two restaurants have the same address, they'll have to also specify Suite A or Suite B
 
 # Lunch
 

@@ -38,7 +38,7 @@ To create a member and join a club, you must enter the current join code, which 
 | id              | bigint      | primary key      |
 | name            | string      | not null, index  |
 | member_info     | member_type | not null.        |
-| email           | string      | not null         |
+| email           | string      | not null, unique |
 | club_id         | bigint      | foreign key      |
 | user_id         | bigint      | foreign key      |
 | created_at      | datetime    | not null         |

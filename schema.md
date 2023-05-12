@@ -84,7 +84,7 @@ If two restaurants have the same address, they'll have to also specify Suite A o
 | club_id         | bigint    | foreign key       |
 | restaurant_id   | bigint    | foreign key       |
 | name            | string    | not null, index   |
-| lunch_date      | datetime  | not null          |
+| lunch_date      | datetime  | not null, index   |
 | poll_open_date  | datetime  | not null          |
 | poll_close_date | datetime  | not null          |
 

@@ -107,6 +107,8 @@ Poll close date can default to 24 hours before lunch date.
 Both of these can be set on the frontend
 restaurant_id can be optional, until poll closes
 
+We may want to limit when the organizer can change the date of a poll, to either a time limit or before anyone has cast a vote.
+
 # Poll Options Table
 
 | Column Name     | Data Type | Details          |

@@ -69,14 +69,15 @@ Uniqueness constraint of email in scope of club_id
 |-----------------|-----------|------------------|
 | id              | bigint    | primary key      |
 | name            | string    | not null, index  |
-| address         | string    | not null, unique |
+| address         | string    | not null         |
 | created_at      | datetime  | not null         |
 | updated_at      | datetime  | not null         |
 
 ## has many:
 * lunches
 
-If two restaurants have the same address, they'll have to also specify Suite A or Suite B
+Uniqueness constraint on (name, address)
+
 
 # Lunch
 

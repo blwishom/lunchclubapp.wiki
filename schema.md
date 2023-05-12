@@ -128,12 +128,10 @@ restaurant_id can be optional, until poll closes
 |-----------------|-----------|------------------|
 | id              | bigint    | primary key      |
 | member_id       | bigint    | foreign key      |
-| lunch_id        | bigint    | foreign key      |
 | poll_option_id  | bigint    | foreign key      |
 
 ## indexes:
 * member_id
-* lunch_id
 * poll_option_id
 
 Uniqueness constraint on (member_id, lunch_id) to prevent member from voting in the same lunch twice

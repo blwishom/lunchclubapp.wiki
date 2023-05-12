@@ -61,6 +61,8 @@ To create a member and join a club, you must enter the current join code, which 
 ## has many through:
 * poll_options through __votes__
 
+Uniqueness constraint of email in scope of club_id
+
 # Restaurant
 
 | Column Name     | Data Type | Details          |
